@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/typescript-config/backend.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "declaration": true
+  }
+}

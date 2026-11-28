@@ -1,0 +1,98 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id           String        @id       @default(uuid())
+  name         String
+  username     String        @unique
+  password     String
+  photo        String?
+
+  rooms        Room[]
+  chats        Chat[]
+  participants RoomParticipant[]
+
+  @@map("users")
+}
+
+model Room {
+  id           String        @id       @default(uuid())
+  title        String
+  joinCode     String        @unique
+  adminId      String
+  createdAt    DateTime      @default(now())
+
+  chats        Chat[]
+  draws        Draw[]
+  participants RoomParticipant[]
+  admin       User          @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  @@map("room")
+}
+
+model Chat {
+  id          String       @id       @default(uuid())
+  serial      Int          @default(autoincrement())
+  content     String
+  userId      String
+  roomId      String
+  createdAt   DateTime     @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room        Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("chats")
+}
+
+enum Shape {
+  rectangle
+  diamond
+  circle
+  line
+  arrow
+  text
+  freeHand
+}
+
+model Draw {
+  id          String  @id // No @default(uuid())
+  shape       Shape
+  strokeStyle String
+  fillStyle   String
+  lineWidth   Float
+  font        String?
+  fontSize    String?
+  startX      Float?
+  startY      Float?
+  endX        Float?
+  endY        Float?
+  text        String?
+  points      Json?
+  roomId      String
+
+  room        Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("draw")
+}
+
+model RoomParticipant {
+  roomId String
+  userId String
+
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@map("room_participants")
+}
