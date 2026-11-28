@@ -1,54 +1,60 @@
 import type { Request, Response } from "express";
-import { db, roomsTable, roomParticipantsTable, chatsTable, drawsTable, usersTable } from "@workspace/db/client";
-import { eq, desc, like, and, lt } from "drizzle-orm";
+import { prisma as db } from "@repo/db"
 
 export async function fetchHomeInfo(req: Request, res: Response) {
   const { title } = req.query;
   const userId = req.userId;
 
+  if (!userId) {
+    res.status(401).json({
+      message: "User Id not found",
+    });
+    return;
+  }
+
   try {
-    const query = db.select({
-       id: roomsTable.id,
-       title: roomsTable.title,
-       joinCode: roomsTable.joinCode,
-    })
-    .from(roomsTable)
-    .innerJoin(roomParticipantsTable, eq(roomsTable.id, roomParticipantsTable.roomId))
-    .where(
-        title 
-        ? and(
-            eq(roomParticipantsTable.userId, userId as string),
-            like(roomsTable.title, `%${title as string}%`)
-        )
-        : eq(roomParticipantsTable.userId, userId as string)
-    );
-
-    const rooms = await query;
-
-    // Fetch latest chat for each room (manual approach for now)
-    const roomsWithChat = await Promise.all(rooms.map(async (room) => {
-        const latestChat = await db.select({
-            content: chatsTable.content,
+    const rooms = await db.room.findMany({
+      where: {
+        participants: {
+          some: {
+            userId: userId as string,
+          },
+        },
+        ...(title && {
+          title: {
+            contains: title as string,
+            // Optional: add `mode: "insensitive"` if you want case-insensitive search (like Postgres ILIKE)
+          },
+        }),
+      },
+      select: {
+        id: true,
+        title: true,
+        joinCode: true,
+        chats: {
+          orderBy: { serial: "desc" },
+          take: 1,
+          select: {
+            content: true,
             user: {
-                name: usersTable.name
-            }
-        })
-        .from(chatsTable)
-        .innerJoin(usersTable, eq(chatsTable.userId, usersTable.id))
-        .where(eq(chatsTable.roomId, room.id))
-        .orderBy(desc(chatsTable.serialNumber))
-        .limit(1);
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
 
-        return {
-            ...room,
-            Chat: latestChat
-        };
+    // Rename `chats` -> `Chat` to preserve your exact frontend JSON shape
+    const roomsWithChat = rooms.map(({ chats, ...room }) => ({
+      ...room,
+      Chat: chats,
     }));
 
     res.json({
-        rooms: roomsWithChat
+      rooms: roomsWithChat,
     });
-
   } catch (e) {
     console.log(e);
     res.status(401).json({
@@ -70,53 +76,61 @@ export async function fetchAllChatMessages(req: Request, res: Response) {
   const { lastSrNo } = req.query;
 
   try {
-    // Verify user is in room
-    const roomCheck = await db.select({ id: roomsTable.id })
-        .from(roomsTable)
-        .innerJoin(roomParticipantsTable, eq(roomsTable.id, roomParticipantsTable.roomId))
-        .where(and(eq(roomsTable.id, roomId), eq(roomParticipantsTable.userId, userId)))
-        .limit(1);
+    // 1. Verify user is in room using the composite primary key on RoomParticipant
+    const participant = await db.roomParticipant.findUnique({
+      where: {
+        roomId_userId: {
+          roomId: String(roomId),
+          userId,
+        },
+      },
+      select: { roomId: true },
+    });
 
-    if (roomCheck.length === 0) {
+    if (!participant) {
       res.status(401).json({
         message: "User not part of the room",
       });
       return;
     }
 
-    let messages;
-
-    const baseQuery = db.select({
-          id: chatsTable.id,
-          content: chatsTable.content,
-          serialNumber: chatsTable.serialNumber,
-          createdAt: chatsTable.createdAt,
-          userId: chatsTable.userId,
-          user: {
-            username: usersTable.username,
+    // 2. Fetch paginated chat messages
+    const messages = await db.chat.findMany({
+      where: {
+        roomId: String(roomId),
+        ...(lastSrNo !== undefined && {
+          serial: {
+            lt: parseInt(lastSrNo as string, 10),
           },
-          roomId: chatsTable.roomId,
-    })
-    .from(chatsTable)
-    .innerJoin(usersTable, eq(chatsTable.userId, usersTable.id));
+        }),
+      },
+      select: {
+        id: true,
+        content: true,
+        serial: true, // Note: named `serial` in your Prisma schema (or alias below if frontend expects `serialNumber`)
+        createdAt: true,
+        userId: true,
+        roomId: true,
+        user: {
+          select: {
+            username: true,
+          },
+        },
+      },
+      orderBy: {
+        serial: "desc",
+      },
+      take: 25,
+    });
 
-    if (lastSrNo !== undefined) {
-      messages = await baseQuery
-        .where(and(
-            eq(chatsTable.roomId, roomId),
-            lt(chatsTable.serialNumber, parseInt(lastSrNo as string))
-        ))
-        .orderBy(desc(chatsTable.serialNumber))
-        .limit(25);
-    } else {
-      messages = await baseQuery
-        .where(eq(chatsTable.roomId, roomId))
-        .orderBy(desc(chatsTable.serialNumber))
-        .limit(25);
-    }
+    // Optional: Map `serial` to `serialNumber` if your frontend still expects `serialNumber`
+    const formattedMessages = messages.reverse().map(({ serial, ...msg }) => ({
+      ...msg,
+      serialNumber: serial,
+    }));
 
     res.json({
-      messages: messages.reverse(),
+      messages: formattedMessages,
     });
   } catch (e) {
     console.log(e);
@@ -138,11 +152,14 @@ export async function fetchAllDraws(req: Request, res: Response) {
   const { roomId } = req.params;
 
   try {
-    const draws = await db.select().from(drawsTable).where(eq(drawsTable.roomId, roomId));
 
-    res.json({
-      draws,
+    const draws = await db.draw.findMany({
+        where: {
+            roomId: String(roomId),
+        },
     });
+
+    res.json({ draws });
   } catch (e) {
     console.log(e);
     res.status(401).json({

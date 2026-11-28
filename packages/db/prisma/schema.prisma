@@ -37,7 +37,7 @@ model Room {
   chats        Chat[]
   draws        Draw[]
   participants RoomParticipant[]
-  admin       User          @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  admin        User          @relation(fields: [adminId], references: [id], onDelete: Cascade)
   @@map("room")
 }
 
