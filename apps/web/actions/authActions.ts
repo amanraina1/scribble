@@ -94,7 +94,7 @@ export async function signinAction(
       message: "User logged in successfully.",
     };
   } catch (error: any) {
-    console.log(error);
+    console.log("error ==>> ", error);
     if (error?.response?.data?.message) {
       return { message: error.response.data.message };
     }

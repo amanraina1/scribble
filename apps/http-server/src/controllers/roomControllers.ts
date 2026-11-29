@@ -9,10 +9,7 @@ export async function createRoomController(req: Request, res: Response) {
     const joinCode = random(6);
 
     if (!userId) {
-      res.status(401).json({
-        message: "User Id not found",
-      });
-      return;
+      return res.status(401).json({ message: "User Id not found" });
     }
 
     // Use transaction for atomic creation
@@ -34,11 +31,13 @@ export async function createRoomController(req: Request, res: Response) {
         });
 
         return insertedRoom;
+    }, {
+        maxWait: 10000,
+        timeout: 15000
     });
 
     res.status(201).json({ message: "Room created successfully", room });
   } catch (e) {
-    console.log(e);
     res.status(500).json({ message: "Error creating room" });
   }
 }
