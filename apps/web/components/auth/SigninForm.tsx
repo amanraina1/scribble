@@ -89,7 +89,7 @@ export default function SigninForm({
         <CardDescription className="text-sm text-neutral-300">
           Sign in to use{" "}
           <span className="font-pencerio font-bold tracking-wider">
-            creo
+            scribble
           </span>
         </CardDescription>
       </CardHeader>

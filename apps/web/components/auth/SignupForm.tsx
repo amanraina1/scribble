@@ -89,7 +89,7 @@ export default function SignupForm({
         <CardDescription className="text-sm text-neutral-300">
           Create a new account to use{" "}
           <span className="font-pencerio font-bold tracking-wider">
-            creo
+            scribble
           </span>
         </CardDescription>
       </CardHeader>

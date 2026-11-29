@@ -3,18 +3,16 @@
 import Link from "next/link";
 import { Button } from "@repo/ui/components/button";
 import {
-  Code,
   Feather,
   MessageSquare,
   Share2,
   Users,
   Globe,
-  Sparkles,
+  PencilSparkles,
   MousePointer2,
   Terminal,
 } from "lucide-react";
 import { RxArrowTopRight } from "react-icons/rx";
-import { TbBeta } from "react-icons/tb";
 import { BsTwitterX } from "react-icons/bs";
 import { FiLinkedin, FiGithub } from "react-icons/fi";
 import { FaCode } from "react-icons/fa6";
@@ -80,7 +78,7 @@ const ScribbleCanvas = () => {
         }}
         transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
       >
-        <Sparkles size={32} />
+        <PencilSparkles size={32} />
       </motion.div>
     </div>
   );
@@ -102,7 +100,7 @@ export default function Page() {
           className="absolute top-6 left-6 z-20"
         >
           <span className="text-white text-3xl font-bold font-pencerio tracking-wide hover:text-green-400 transition-colors cursor-default">
-            creo
+            scribble
           </span>
         </motion.div>
         <div className="relative z-10 flex flex-col items-center w-full max-w-5xl mx-auto">
@@ -313,7 +311,7 @@ export default function Page() {
                 Engineered for performance.
               </h2>
               <p className="text-xl text-neutral-400 mb-8 leading-relaxed font-medium">
-                Creo is powered by a <span className="text-green-400">low-latency WebSocket</span> server for fast sync and a hyper-optimized <span className="text-blue-400">HTML5 Canvas</span> loop using <code className="text-sm bg-neutral-800 px-2 py-1 rounded">requestAnimationFrame</code>. We optimize by bypassing Virtual DOM reconciliation for rapid 2D vector drawing.
+                Scribble is powered by a <span className="text-green-400">low-latency WebSocket</span> server for fast sync and a hyper-optimized <span className="text-blue-400">HTML5 Canvas</span> loop using <code className="text-sm bg-neutral-800 px-2 py-1 rounded">requestAnimationFrame</code>. We optimize by bypassing Virtual DOM reconciliation for rapid 2D vector drawing.
               </p>
               <Link href="/docs">
                 <Button variant="outline" className="group border-green-500/30 hover:bg-green-500/10 hover:text-green-400 text-white rounded-xl px-6 py-6 font-bold cursor-pointer transition-all">
@@ -332,17 +330,19 @@ export default function Page() {
                   <div className="w-3 h-3 rounded-full bg-green-500/50" />
                 </div>
                 <div className="text-sm font-mono text-neutral-300 leading-relaxed overflow-x-auto w-full scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
-<pre className="min-w-0"><code>
-  <span className="text-blue-400">let</span> frameId: <span className="text-green-300">number</span>;<br/>
-  <br/>
-  <span className="text-blue-400">const</span> render = () <span className="text-pink-400">=&gt;</span> {"{"}<br/>
-  &nbsp;&nbsp;<span className="text-neutral-500"/>
-  &nbsp;&nbsp;<span className="text-yellow-200">renderDraws</span>(ctx, canvas, ...);<br/>
-  &nbsp;&nbsp;frameId = <span className="text-yellow-200">requestAnimationFrame</span>(render);<br/>
-  {"}"};<br/>
-  <br/>
-  frameId = <span className="text-yellow-200">requestAnimationFrame</span>(render);<br/>
-</code></pre>
+                  <pre className="min-w-0">
+                      <code>
+                      <span className="text-blue-400">let</span> frameId: <span className="text-green-300">number</span>;<br/>
+                      <br/>
+                      <span className="text-blue-400">const</span> render = () <span className="text-pink-400">=&gt;</span> {"{"}<br/>
+                      &nbsp;&nbsp;<span className="text-neutral-500"/>
+                      &nbsp;&nbsp;<span className="text-yellow-200">renderDraws</span>(ctx, canvas, ...);<br/>
+                      &nbsp;&nbsp;frameId = <span className="text-yellow-200">requestAnimationFrame</span>(render);<br/>
+                      {"}"};<br/>
+                      <br/>
+                      frameId = <span className="text-yellow-200">requestAnimationFrame</span>(render);<br/>
+                    </code>
+                  </pre>
                 </div>
               </div>
             </div>
@@ -366,13 +366,14 @@ export default function Page() {
             </Link>
           </div>
 
+          {/* Socials */}
           <div className="flex justify-center items-center gap-8 mb-12">
             {[
-              { icon: <BsTwitterX />, link: "https://x.com/I_Break_Prod" },
-              { icon: <FiLinkedin />, link: "https://www.linkedin.com/in/ibreakprod" },
-              { icon: <Globe />, link: "https://hrsht.me" },
-              { icon: <FiGithub />, link: "https://github.com/ibreakprod" },
-              { icon: <FaCode />, link: "http://github.com/iBreakProd/creo" },
+              { icon: <BsTwitterX />, link: "https://x.com/amanraina9086" },
+              { icon: <FiLinkedin />, link: "https://www.linkedin.com/in/amanraina22/" },
+              { icon: <Globe />, link: "https://araina.in" },
+              { icon: <FiGithub />, link: "https://github.com/amanraina1" },
+              { icon: <FaCode />, link: "https://github.com/amanraina1/whiteboard" },
             ].map((social, i) => (
               <motion.a
                 key={i}
@@ -387,12 +388,13 @@ export default function Page() {
             ))}
           </div>
         </div>
+        {/* Logo Animation */}
         <div className="w-full flex justify-center translate-y-20 select-none relative group pointer-events-auto cursor-default">
           <div className="text-[120px] sm:text-[180px] md:text-[250px] lg:text-[350px] font-pencerio font-bold text-transparent bg-clip-text bg-gradient-to-b from-neutral-800/80 to-neutral-950 leading-none tracking-tighter mix-blend-screen transition-opacity duration-700 group-hover:opacity-0">
-            &nbsp;creo&nbsp;&nbsp;
+            &nbsp;scribble&nbsp;&nbsp;
           </div>
           <div className="absolute inset-x-0 top-0 flex justify-center text-[120px] sm:text-[180px] md:text-[250px] lg:text-[350px] font-pencerio font-bold text-transparent bg-clip-text bg-gradient-to-b from-green-500 to-green-900 leading-none tracking-tighter drop-shadow-[0_0_80px_rgba(34,197,94,0.6)] opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-            &nbsp;creo&nbsp;&nbsp;
+            &nbsp;scribble&nbsp;&nbsp;
           </div>
         </div>
       </footer>
