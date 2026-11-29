@@ -130,7 +130,7 @@ export default function SigninForm({
       </CardContent>
       <CardFooter className="flex-col gap-2 -mt-3">
         <p className="self-start text-xs">
-          Don`&apos;`t have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href={"/signup"} className="underline hover:text-green-500 cursor-pointer">
             Sign up.
           </Link>
