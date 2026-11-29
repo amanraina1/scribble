@@ -16,7 +16,6 @@ import { useEffect, useRef, useState } from "react";
 import { BsFonts } from "react-icons/bs";
 import {
   PiArrowRight,
-  PiChatsCircle,
   PiCircle,
   PiCircleFill,
   PiCursor,
@@ -63,8 +62,6 @@ const DemoCanvas = () => {
   const roomId = "demo-room";
   const authLoading = false;
   const token = "demo-token";
-
-
 
   /* Removed Chat State */
 

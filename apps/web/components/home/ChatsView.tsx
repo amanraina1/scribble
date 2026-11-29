@@ -75,7 +75,7 @@ const ChatsView = () => {
           ))}
           {rooms.length === 0 && (
             <div className="flex-1 flex justify-center gap-2 text-neutral-400">
-              <p>Looks like you're alone... </p>
+              <p>Looks like you&apos;re alone... </p>
               <div className="flex">
                 <GiSolarSystem className="text-2xl rotate-y-180" />
                 <GiSolarSystem className="text-2xl -ml-[1.75px]" />

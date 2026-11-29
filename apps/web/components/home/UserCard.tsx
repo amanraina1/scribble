@@ -9,24 +9,28 @@ import {
 import { GiAlienFire, GiJetFighter } from "react-icons/gi";
 import { useAppSelector } from "@/lib/hooks/redux";
 import { useRouter } from "next/navigation";
-import { BiChevronDown, BiLogOut } from "react-icons/bi";
+import { BiLogOut } from "react-icons/bi";
 import { signoutAction } from "@/actions/authActions";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const UserCard = () => {
-  let user = useAppSelector((state) => state.app.user);
   const rooms = useAppSelector((state) => state.app.rooms);
   const router = useRouter();
+  const reduxUser = useAppSelector((state) => state.app.user);
+  const [sessionUser, setSessionUser] = useState(null);
+
+  const user = reduxUser || sessionUser;
 
   useEffect(() => {
-    if (!user) {
-      const SessionUser = JSON.parse(sessionStorage.getItem("user") || "null");
-      if (!SessionUser || SessionUser === null) {
-        window.location.href = "/signin";
+    if (!reduxUser) {
+      const storedUser = JSON.parse(sessionStorage.getItem("user") || "null");
+      if (!storedUser) {
+        router.push("/signin"); // Better than window.location.href in Next.js
+      } else {
+        setSessionUser(storedUser);
       }
-      user = SessionUser;
     }
-  }, [user]);
+  }, [reduxUser, router]);
 
   if (!user) {
     return null;

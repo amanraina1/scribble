@@ -4,7 +4,7 @@ import AppointmentCard from "@/components/home/CommsCard";
 import ChatsView from "@/components/home/ChatsView";
 import MeetdrawsView from "@/components/home/MeetdrawsView";
 import UserCard from "@/components/home/UserCard";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import StateButton from "./StateButton";
 import CreateRoomView from "./CreateRoomView";
 import JoinRoomView from "./JoinRoomView";
@@ -47,7 +47,7 @@ const MainPage = ({
       if (user) {
         dispatch(setUser(user));
       } else if (userInfo) {
-        let newUserInfo: User = {
+        const newUserInfo: User = {
           id: userInfo.id,
           name: userInfo.name,
           username: userInfo.username,
