@@ -8,6 +8,7 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
+    "@babel/preset-typescript": "8",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
     "@tailwindcss/postcss": "^4.3.5",
