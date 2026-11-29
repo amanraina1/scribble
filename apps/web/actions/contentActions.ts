@@ -1,3 +1,5 @@
+"use server"
+
 import axiosInstance from "@/lib/axios/axiosInstance";
 import { Draw } from "@/types";
 

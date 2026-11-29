@@ -1,17 +1,14 @@
 "use client";
-
-import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { setBackgroundHaloPosition } from "@/lib/features/meetdraw/appSlice";
+import { useAppSelector } from "@/lib/hooks/redux";
 
 const BackgroundHalo = () => {
   const position = useAppSelector((state) => state.app.backgroundHaloPosition);
-  const dispatch = useAppDispatch();
-  useEffect(() => {
-    if (position) {
-      dispatch(setBackgroundHaloPosition(position));
-    }
-  }, [position]);
+  // const dispatch = useAppDispatch();
+  // useEffect(() => {
+  //   if (position) {
+  //     dispatch(setBackgroundHaloPosition(position));
+  //   }
+  // }, [position]);
 
   return (
     <div

@@ -135,7 +135,7 @@ export async function fetchAllRoomsController(req: Request, res: Response) {
         adminId: true,
         admin: {
           select: {
-            username: true,
+            username: true
           },
         },
         chats: {
@@ -174,10 +174,7 @@ export async function fetchAllRoomsController(req: Request, res: Response) {
         return new Date(bLatestChat).getTime() - new Date(aLatestChat).getTime();
       });
 
-    res.json({
-      message: "Rooms fetched successfully",
-      rooms: sortedRooms,
-    });
+    return res.json({ message: "Rooms fetched successfully", rooms: sortedRooms });
   } catch (e) {
     console.log(e);
     res.status(500).json({

@@ -143,10 +143,7 @@ export async function fetchAllChatMessages(req: Request, res: Response) {
 export async function fetchAllDraws(req: Request, res: Response) {
   const userId = req.userId;
   if (!userId) {
-    res.status(401).json({
-      message: "User Id not found",
-    });
-    return;
+    return res.status(401).json({ message: "User Id not found" });
   }
 
   const { roomId } = req.params;
