@@ -34,7 +34,7 @@ export default function DocsPage() {
             </h1>
           </div>
           <p className="text-xl md:text-2xl text-neutral-400 max-w-3xl leading-relaxed">
-            A deeper look into how Creo is built. We focused on optimizing two main areas: synchronizing real-time collaboration efficiently and rendering complex 2D vector data smoothly without taxing the browser&apos;s DOM.
+            A deeper look into how Scribble is built. We focused on optimizing two main areas: synchronizing real-time collaboration efficiently and rendering complex 2D vector data smoothly without taxing the browser&apos;s DOM.
           </p>
         </motion.div>
 
