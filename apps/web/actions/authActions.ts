@@ -11,6 +11,7 @@ export interface FormState {
     username: string;
   };
   errors?: any;
+  success: boolean
 }
 
 export async function signupAction(
@@ -72,6 +73,7 @@ export async function signinAction(
   const validatedFields = UserSigninSchema.safeParse(rawFormData);
   if (!validatedFields.success) {
     return {
+      success: false,
       errors: validatedFields.error.flatten().fieldErrors,
       message: "Validation failed. Please check your inputs.",
     };
@@ -86,6 +88,7 @@ export async function signinAction(
       });
     }
     return {
+      success: true,
       user: {
         id: res.data.user.id,
         name: res.data.user.name,
@@ -96,9 +99,9 @@ export async function signinAction(
   } catch (error: any) {
     console.log("error ==>> ", error);
     if (error?.response?.data?.message) {
-      return { message: error.response.data.message };
+      return { success: false, message: error.response.data.message };
     }
-    return { message: "Could not login user." };
+    return { success: false, message: "Could not login user." };
   }
 }
 

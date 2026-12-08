@@ -66,6 +66,17 @@ wss.on("connection", async (socket: WebSocket, req: Request) => {
           ...(activeRooms.get(validMessage.data.roomId!) || []),
           { userId: validMessage.data.userId!, socket, verified: true },
         ]);
+        console.log("[connected.......]")
+        const connections = activeRooms.get(validMessage.data.roomId)!;
+        for(const connection of connections) {
+          connection.socket.send(JSON.stringify({
+            type: "new_joinee",
+            content: {
+              userId: userVerificationStatus.get(socket)?.userId,
+              message: `Someone has joined`
+            }
+          }))
+        }
         break;
       case "disconnect_room":
         for (const [roomId, connections] of activeRooms.entries()) {

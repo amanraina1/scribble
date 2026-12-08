@@ -304,7 +304,7 @@ const ChatRoom = ({ jwtCookie }: { jwtCookie: RequestCookie }) => {
           <h1 className="text-2xl font-bold">{activeRoom.title}</h1>
           <div className="flex items-center gap-2 px-2.5 py-1 bg-neutral-900 border border-neutral-700/50 rounded-md w-fit">
             <span className="text-xs text-neutral-400 font-medium select-none uppercase tracking-wider">Join Code</span>
-            <span className="text-sm text-green-400 font-bold tracking-wider">{activeRoom.joinCode}</span>
+            <span className="text-sm text-blue-400 font-bold tracking-wider">{activeRoom.joinCode}</span>
             <button
               onClick={handleCopyJoinCode}
               className="ml-1 text-neutral-400 hover:text-white transition-colors cursor-pointer"
@@ -364,7 +364,7 @@ const ChatRoom = ({ jwtCookie }: { jwtCookie: RequestCookie }) => {
                     key={`${index}`}
                     className={`${
                       message.userId === userState.id
-                        ? "self-end rounded-tr-none bg-green-600/15"
+                        ? "self-end rounded-tr-none bg-blue-600/15"
                         : "rounded-tl-none bg-neutral-800/50"
                     } w-fit py-2 px-4 rounded-xl max-w-3/4 backdrop-blur-sm`}
                   >
@@ -399,7 +399,7 @@ const ChatRoom = ({ jwtCookie }: { jwtCookie: RequestCookie }) => {
             >
               <FaChevronDown className="text-2xl text-neutral-400" size={12} />
               {showBadge && (
-                <div className="bg-green-500 w-[5px] h-[5px] absolute rounded-full z-1 top-0 right-0" />
+                <div className="bg-blue-500 w-[5px] h-[5px] absolute rounded-full z-1 top-0 right-0" />
               )}
             </button>
           )}

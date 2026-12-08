@@ -28,16 +28,9 @@ const BackgroundBlobs = () => {
           y: [0, -50, 0, 50, 0],
         }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute -top-20 -left-20 w-96 h-96 bg-green-500/30 rounded-full blur-[100px]"
+        className="absolute -top-20 -left-20 w-96 h-96 bg-blue-500/30 rounded-full blur-[100px]"
       />
-      <motion.div
-        animate={{
-          x: [0, -60, 0, 60, 0],
-          y: [0, 60, 0, -60, 0],
-        }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[120px]"
-      />
+      
       <motion.div
         animate={{
           x: [0, 40, 0, -40, 0],
@@ -70,7 +63,7 @@ const ScribbleCanvas = () => {
       onMouseLeave={() => setIsHovering(false)}
     >
       <motion.div
-        className="fixed pointer-events-none z-50 text-green-400 opacity-60 mix-blend-screen"
+        className="fixed pointer-events-none z-50 text-blue-400 opacity-60 mix-blend-screen"
         animate={{
           x: mousePos.x - 16,
           y: mousePos.y - 16,
@@ -86,7 +79,7 @@ const ScribbleCanvas = () => {
 
 export default function Page() {
   return (
-    <div className="w-full min-h-screen h-fit overflow-x-hidden bg-neutral-950 text-white font-nunito-variable selection:bg-green-500/30">
+    <div className="w-full min-h-screen h-fit overflow-x-hidden bg-neutral-950 text-white font-nunito-variable selection:bg-blue-500/30">
       <BackgroundBlobs />
       <section
         id="hero"
@@ -99,7 +92,7 @@ export default function Page() {
           transition={{ duration: 0.8 }}
           className="absolute top-6 left-6 z-20"
         >
-          <span className="text-white text-3xl font-bold font-pencerio tracking-wide hover:text-green-400 transition-colors cursor-default">
+          <span className="text-white text-3xl font-bold font-pencerio tracking-wide hover:text-blue-400 transition-colors cursor-default">
             scribble
           </span>
         </motion.div>
@@ -108,11 +101,11 @@ export default function Page() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: "spring", delay: 0.2 }}
-            className="mb-8 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-sm font-semibold flex items-center gap-2 backdrop-blur-md"
+            className="mb-8 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-sm font-semibold flex items-center gap-2 backdrop-blur-md"
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
             </span>
             The whiteboard that doesn&apos;t feel like work
           </motion.div>
@@ -130,7 +123,7 @@ export default function Page() {
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
                 transition={{ duration: 1.5, delay: 1 }}
-                className="absolute -bottom-4 -left-4 -right-4 h-8 text-green-500 opacity-80 z-[-1] pointer-events-none"
+                className="absolute -bottom-4 -left-4 -right-4 h-8 text-blue-500 opacity-80 z-[-1] pointer-events-none"
               >
                 <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="w-full h-full stroke-current fill-none stroke-[4px] stroke-linecap-round">
                   <path d="M5,15 Q50,-5 100,10 T195,5" />
@@ -162,7 +155,7 @@ export default function Page() {
                 <span className="relative z-10 flex items-center gap-2">
                   Create a canvas (it&apos;s free) <MousePointer2 className="w-5 h-5 group-hover:rotate-12 transition-transform" />
                 </span>
-                <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 opacity-0 group-hover:opacity-20 transition-opacity blur-xl"></div>
+                <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-400 via-blue-500 to-purple-600 opacity-0 group-hover:opacity-20 transition-opacity blur-xl"></div>
               </Button>
             </Link>
             <div className="relative mt-8 sm:mt-0">
@@ -201,9 +194,9 @@ export default function Page() {
               whileHover={{ y: -5 }}
               className="md:col-span-2 md:row-span-1 rounded-3xl bg-neutral-900/40 border border-white/5 p-8 flex flex-col justify-between overflow-hidden relative group backdrop-blur-sm"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-green-500/10 rounded-full blur-[80px] group-hover:bg-green-500/20 transition-colors" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] group-hover:bg-blue-500/20 transition-colors" />
               <div>
-                <Feather className="w-10 h-10 text-green-400 mb-4" />
+                <Feather className="w-10 h-10 text-blue-400 mb-4" />
                 <h3 className="text-2xl font-bold text-white mb-2 font-cabinet-grotesk">Zero Latency Drawing</h3>
                 <p className="text-neutral-400 max-w-sm">We engineered the WebSocket layer so perfectly that you&apos;ll forget your friends are 3,000 miles away. The ink flows like magic.</p>
               </div>
@@ -253,7 +246,7 @@ export default function Page() {
             <h2 className="text-4xl md:text-6xl font-black font-cabinet-grotesk text-white mb-6">
               Who is this even for?
             </h2>
-            <div className="w-24 h-1.5 bg-green-400 mx-auto rounded-full -rotate-2" />
+            <div className="w-24 h-1.5 bg-blue-400 mx-auto rounded-full -rotate-2" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:px-10 mt-12">
@@ -311,10 +304,10 @@ export default function Page() {
                 Engineered for performance.
               </h2>
               <p className="text-xl text-neutral-400 mb-8 leading-relaxed font-medium">
-                Scribble is powered by a <span className="text-green-400">low-latency WebSocket</span> server for fast sync and a hyper-optimized <span className="text-blue-400">HTML5 Canvas</span> loop using <code className="text-sm bg-neutral-800 px-2 py-1 rounded">requestAnimationFrame</code>. We optimize by bypassing Virtual DOM reconciliation for rapid 2D vector drawing.
+                Scribble is powered by a <span className="text-blue-400">low-latency WebSocket</span> server for fast sync and a hyper-optimized <span className="text-blue-400">HTML5 Canvas</span> loop using <code className="text-sm bg-neutral-800 px-2 py-1 rounded">requestAnimationFrame</code>. We optimize by bypassing Virtual DOM reconciliation for rapid 2D vector drawing.
               </p>
               <Link href="/docs">
-                <Button variant="outline" className="group border-green-500/30 hover:bg-green-500/10 hover:text-green-400 text-white rounded-xl px-6 py-6 font-bold cursor-pointer transition-all">
+                <Button variant="outline" className="group border-blue-500/30 hover:bg-blue-500/10 hover:text-blue-400 text-white rounded-xl px-6 py-6 font-bold cursor-pointer transition-all">
                   Know more about our tech
                   <Terminal className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -322,17 +315,17 @@ export default function Page() {
             </div>
             
             <div className="md:w-1/2 w-full relative">
-              <div className="absolute inset-0 bg-green-500/10 blur-[100px] rounded-full" />
+              <div className="absolute inset-0 bg-blue-500/10 blur-[100px] rounded-full" />
               <div className="relative bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl p-6 flex flex-col min-w-0">
                 <div className="flex gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="text-sm font-mono text-neutral-300 leading-relaxed overflow-x-auto w-full scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
                   <pre className="min-w-0">
                       <code>
-                      <span className="text-blue-400">let</span> frameId: <span className="text-green-300">number</span>;<br/>
+                      <span className="text-blue-400">let</span> frameId: <span className="text-blue-300">number</span>;<br/>
                       <br/>
                       <span className="text-blue-400">const</span> render = () <span className="text-pink-400">=&gt;</span> {"{"}<br/>
                       &nbsp;&nbsp;<span className="text-neutral-500"/>
@@ -357,7 +350,7 @@ export default function Page() {
             <h3 className="text-4xl font-black text-white mb-10 font-cabinet-grotesk tracking-tight">Ready to make a mess?</h3>
             <Link href="/signup">
               <button 
-                className="group relative cursor-pointer flex items-center justify-center gap-2 rounded-[2rem] px-12 py-5 bg-green-500 text-black font-black text-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_80px_-15px_rgba(34,197,94,0.8)]"
+                className="group relative cursor-pointer flex items-center justify-center gap-2 rounded-[2rem] px-12 py-5 bg-blue-500 text-black font-black text-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_80px_-15px_rgba(34,197,94,0.8)]"
               >
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-[pulse_1.5s_infinite] skew-x-[-20deg]" />
                 <span className="relative z-10">Let&apos;s go</span>
@@ -377,7 +370,7 @@ export default function Page() {
             ].map((social, i) => (
               <motion.a
                 key={i}
-                whileHover={{ y: -5, color: "#4ade80" }}
+                whileHover={{ y: -5, color: "#60a5fa" }}
                 href={social.link}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -393,7 +386,7 @@ export default function Page() {
           <div className="text-[120px] sm:text-[180px] md:text-[250px] lg:text-[350px] font-pencerio font-bold text-transparent bg-clip-text bg-gradient-to-b from-neutral-800/80 to-neutral-950 leading-none tracking-tighter mix-blend-screen transition-opacity duration-700 group-hover:opacity-0">
             &nbsp;scribble&nbsp;&nbsp;
           </div>
-          <div className="absolute inset-x-0 top-0 flex justify-center text-[120px] sm:text-[180px] md:text-[250px] lg:text-[350px] font-pencerio font-bold text-transparent bg-clip-text bg-gradient-to-b from-green-500 to-green-900 leading-none tracking-tighter drop-shadow-[0_0_80px_rgba(34,197,94,0.6)] opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+          <div className="absolute inset-x-0 top-0 flex justify-center text-[120px] sm:text-[180px] md:text-[250px] lg:text-[350px] font-pencerio font-bold text-transparent bg-clip-text bg-gradient-to-b from-blue-500 to-blue-900 leading-none tracking-tighter drop-shadow-[0_0_80px_rgba(59,130,246,0.6)] opacity-0 group-hover:opacity-100 transition-opacity duration-700">
             &nbsp;scribble&nbsp;&nbsp;
           </div>
         </div>

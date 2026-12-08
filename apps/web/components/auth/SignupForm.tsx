@@ -25,6 +25,7 @@ interface RequestCookie {
 import { setUser } from "@/lib/features/meetdraw/appSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { toast } from "@repo/ui/components/sonner";
+import { cn } from "@repo/ui/lib/utils";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -33,9 +34,9 @@ function SubmitButton() {
     <Button
       type="submit"
       disabled={pending}
-      className="w-full overflow-clip relative p-0 cursor-pointer transition-all duration-200 hover:bg-black hover:text-white border hover:border-green-600/20"
+      className="w-full overflow-clip relative p-0 cursor-pointer transition-all duration-200 hover:bg-black hover:text-white border hover:border-blue-600/20"
     >
-      <div className="w-full h-full abolute flex items-center justify-center bg-linear-150 from-green-500/30 from-10% via-white/0 via-40% to-green-500/70 to-120%">
+      <div className="w-full h-full abolute flex items-center justify-center bg-linear-150 from-blue-500/30 from-10% via-white/0 via-40% to-blue-500/70 to-120%">
         {pending ? "Signing up..." : "Sign up"}
       </div>
     </Button>
@@ -47,7 +48,7 @@ export default function SignupForm({
 }: {
   jwtCookie: RequestCookie | null;
 }) {
-  const initialState = { message: "", errors: {} };
+  const initialState = { success: false, message: "", errors: {} };
   const [state, formAction] = useActionState(signupAction, initialState);
   const dispatch = useAppDispatch();
   const userState = useAppSelector((state) => state.app.user);
@@ -78,7 +79,7 @@ export default function SignupForm({
 
   useEffect(() => {
     if (state.message) {
-      toast.error(state.message);
+      toast[state.success ? 'success' : 'error'](state.message);
     }
   }, [state.message]);
 
@@ -104,7 +105,7 @@ export default function SignupForm({
                   name="firstname"
                   type="text"
                   placeholder="John"
-                  className="focus-visible:border-green-600/50 focus-visible:ring-green-600/20"
+                  className="focus-visible:border-blue-600/50 focus-visible:ring-blue-600/20"
                   required
                 />
               </div>
@@ -115,7 +116,7 @@ export default function SignupForm({
                   name="lastname"
                   type="text"
                   placeholder="Doe"
-                  className="focus-visible:border-green-600/50 focus-visible:ring-green-600/20"
+                  className="focus-visible:border-blue-600/50 focus-visible:ring-blue-600/20"
                   required
                 />
               </div>
@@ -127,7 +128,7 @@ export default function SignupForm({
                 name="username"
                 type="text"
                 placeholder="johndoe123"
-                className="focus-visible:border-green-600/50 focus-visible:ring-green-600/20"
+                className="focus-visible:border-blue-600/50 focus-visible:ring-blue-600/20"
                 required
               />
             </div>
@@ -139,7 +140,7 @@ export default function SignupForm({
                 type="password"
                 minLength={8}
                 required
-                className="focus-visible:border-green-600/50 focus-visible:ring-green-600/20"
+                className="focus-visible:border-blue-600/50 focus-visible:ring-blue-600/20"
               />
             </div>
             <div className="grid gap-2">
@@ -150,11 +151,11 @@ export default function SignupForm({
                 type="text"
                 minLength={8}
                 required
-                className="focus-visible:border-green-600/50 focus-visible:ring-green-600/20"
+                className="focus-visible:border-blue-600/50 focus-visible:ring-blue-600/20"
               />
             </div>
             {state.message && (
-              <p className="text-sm -my-1 -mb-3 text-red-500 flex gap-2 font-light items-center">
+              <p className={cn("text-sm -my-1 -mb-3 flex gap-2 font-light items-center", state.success ? "text-green-500": "text-red-500")}>
                 <BiInfoCircle />
                 {state.message}
               </p>
@@ -166,7 +167,7 @@ export default function SignupForm({
       <CardFooter className="flex-col gap-2 -mt-3">
         <p className="self-start text-xs">
           Already have an account?{" "}
-          <Link href={"/signin"} className="underline hover:text-green-500 cursor-pointer">
+          <Link href={"/signin"} className="underline hover:text-blue-500 cursor-pointer">
             Sign in.
           </Link>
         </p>

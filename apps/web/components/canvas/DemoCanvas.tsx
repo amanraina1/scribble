@@ -1357,10 +1357,10 @@ const DemoCanvas = () => {
     <TooltipProvider>
       <div className="h-screen w-screen relative">
         <div className="fixed z-2 w-fit h-fit bg-neutral-900 rounded-md left-3 top-3">
-          <div className="bg-green-400/25 z-1 rounded-lg px-1.5 py-1 flex gap-1.5 items-center">
+          <div className="bg-blue-400/25 z-1 rounded-lg px-1.5 py-1 flex gap-1.5 items-center">
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 hover:bg-green-600/20 cursor-pointer`}
+              className={`bg-transparent relative p-2 hover:bg-blue-600/20 cursor-pointer`}
               onClick={() => {
                 router.push("/");
               }}
@@ -1373,10 +1373,10 @@ const DemoCanvas = () => {
 
 
         <div className="fixed z-2 w-fit h-fit bg-black rounded-lg left-1/2 top-3 transform -translate-x-1/2">
-          <div className="bg-green-400/25 z-1 rounded-lg px-1.5 py-1 flex gap-1.5 items-center">
+          <div className="bg-blue-400/25 z-1 rounded-lg px-1.5 py-1 flex gap-1.5 items-center">
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "select" || activeAction === "move" || activeAction === "resize" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "select" || activeAction === "move" || activeAction === "resize" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("select");
                 if (activeDraw.current?.shape === "text") {
@@ -1398,7 +1398,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "rectangle" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "rectangle" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("rectangle");
@@ -1419,7 +1419,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "diamond" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "diamond" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("diamond");
@@ -1440,7 +1440,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "circle" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "circle" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("circle");
@@ -1461,7 +1461,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "line" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "line" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("line");
@@ -1478,7 +1478,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "arrow" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "arrow" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("arrow");
@@ -1495,7 +1495,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "freeHand" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "draw" && activeShape === "freeHand" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("freeHand");
@@ -1516,7 +1516,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${(activeAction === "draw" && activeShape === "text") || activeAction === "edit" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${(activeAction === "draw" && activeShape === "text") || activeAction === "edit" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("draw");
                 setActiveShape("text");
@@ -1533,7 +1533,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent relative p-2 ${activeAction === "erase" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent relative p-2 ${activeAction === "erase" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("erase");
                 if (activeDraw.current?.shape === "text") {
@@ -1554,7 +1554,7 @@ const DemoCanvas = () => {
             <PiLineVerticalLight size="20" />
             <Button
               size="icon"
-              className={`bg-transparent -ml-1 relative p-2 ${activeAction === "pan" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent -ml-1 relative p-2 ${activeAction === "pan" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("pan");
                 if (activeDraw.current?.shape === "text") {
@@ -1571,7 +1571,7 @@ const DemoCanvas = () => {
             </Button>
             <Button
               size="icon"
-              className={`bg-transparent -ml-0.5 relative p-2 ${activeAction === "zoom" ? "bg-green-600 hover:bg-green-600" : "hover:bg-green-600/20"} cursor-pointer`}
+              className={`bg-transparent -ml-0.5 relative p-2 ${activeAction === "zoom" ? "bg-blue-600 hover:bg-blue-600" : "hover:bg-blue-600/20"} cursor-pointer`}
               onClick={() => {
                 setActiveAction("zoom");
                 if (activeDraw.current?.shape === "text") {
@@ -1651,21 +1651,21 @@ const DemoCanvas = () => {
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white font-[Arial] -mr-1 ${activeFont === "Arial" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white font-[Arial] -mr-1 ${activeFont === "Arial" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFont("Arial")}
                     >
                       Abc
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white font-[Verdana] -mr-1 ${activeFont === "Verdana" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white font-[Verdana] -mr-1 ${activeFont === "Verdana" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFont("Verdana")}
                     >
                       Abc
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white font-[ComicSansMS] -mr-1 ${activeFont === "Comic Sans MS" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white font-[ComicSansMS] -mr-1 ${activeFont === "Comic Sans MS" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFont("Comic Sans MS")}
                     >
                       Abc
@@ -1677,21 +1677,21 @@ const DemoCanvas = () => {
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "20" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "20" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFontSize(20)}
                     >
                       S
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "40" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "40" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFontSize(40)}
                     >
                       M
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "60" ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeFontSize === "60" ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => changeActiveFontSize(60)}
                     >
                       L
@@ -1769,7 +1769,7 @@ const DemoCanvas = () => {
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 2 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 2 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(2);
                       }}
@@ -1795,7 +1795,7 @@ const DemoCanvas = () => {
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 3 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 3 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(3);
                       }}
@@ -1821,7 +1821,7 @@ const DemoCanvas = () => {
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 4 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 4 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(4);
                       }}
@@ -1969,7 +1969,7 @@ const DemoCanvas = () => {
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 3 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 3 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(3);
                       }}
@@ -1995,7 +1995,7 @@ const DemoCanvas = () => {
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 6 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 6 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(6);
                       }}
@@ -2021,7 +2021,7 @@ const DemoCanvas = () => {
                     </Button>
                     <Button
                       size="sm"
-                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 9 ? "bg-green-600/40 hover:bg-green-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
+                      className={`relative cursor-pointer text-white -mr-1 ${activeLineWidth === 9 ? "bg-blue-600/40 hover:bg-blue-600/40" : "bg-neutral-900 hover:bg-neutral-800"}`}
                       onClick={() => {
                         changeActiveLineWidth(9);
                       }}
@@ -2056,10 +2056,10 @@ const DemoCanvas = () => {
 
         <div className="fixed flex gap-2 z-2 w-fit h-fit left-3 bottom-3 bg-neutral-900 rounded-md">
           <div className="bg-neutral-900 rounded-md">
-            <div className="bg-green-400/25 p-1 flex items-center rounded-md">
+            <div className="bg-blue-400/25 p-1 flex items-center rounded-md">
               <Button
                 size="icon"
-                className="bg-transparent relative cursor-pointer -mr-1 hover:bg-green-600/40"
+                className="bg-transparent relative cursor-pointer -mr-1 hover:bg-blue-600/40"
                 onClick={() => zoomToPoint(scale.current - 0.1)}
               >
                 <PiMinus className="text-white" size="18" />
@@ -2069,7 +2069,7 @@ const DemoCanvas = () => {
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    className="bg-transparent relative cursor-pointer px-1 py-2 text-white font-mono text-sm h-auto hover:bg-green-600/40"
+                    className="bg-transparent relative cursor-pointer px-1 py-2 text-white font-mono text-sm h-auto hover:bg-blue-600/40"
                     onClick={() => zoomToPoint(1)}
                   >
                     {(zoomLevel * 100).toFixed(0)}%
@@ -2082,7 +2082,7 @@ const DemoCanvas = () => {
               <PiLineVerticalLight size="20" />
               <Button
                 size="icon"
-                className="bg-transparent relative cursor-pointer -ml-1 hover:bg-green-600/40"
+                className="bg-transparent relative cursor-pointer -ml-1 hover:bg-blue-600/40"
                 onClick={() => zoomToPoint(scale.current + 0.1)}
               >
                 <PiPlus className="text-white" size="18" />
@@ -2090,12 +2090,12 @@ const DemoCanvas = () => {
             </div>
           </div>
           <div className="bg-neutral-900 rounded-md">
-            <div className="bg-green-400/25 p-1 flex gap-2 items-center rounded-md">
+            <div className="bg-blue-400/25 p-1 flex gap-2 items-center rounded-md">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
                     size="icon"
-                    className="relative cursor-pointer border-r border-green-900 -mr-1 rounded-r-none bg-green-600/40 hover:bg-green-600/60"
+                    className="relative cursor-pointer border-r border-blue-900 -mr-1 rounded-r-none bg-blue-600/40 hover:bg-blue-600/60"
                     onClick={executeUndo}
                     disabled={!canUndo}
                   >
@@ -2110,7 +2110,7 @@ const DemoCanvas = () => {
                 <TooltipTrigger asChild>
                   <Button
                     size="icon"
-                    className="relative cursor-pointer border-l border-green-900 -ml-1 rounded-l-none bg-green-600/40 hover:bg-green-600/60"
+                    className="relative cursor-pointer border-l border-blue-900 -ml-1 rounded-l-none bg-blue-600/40 hover:bg-blue-600/60"
                     onClick={executeRedo}
                     disabled={!canRedo}
                   >

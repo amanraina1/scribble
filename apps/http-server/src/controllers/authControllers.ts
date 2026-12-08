@@ -42,7 +42,7 @@ export async function signupController(req: Request, res: Response) {
     return res.json({ message: "User Signed Up", user, token });
   } catch (e: any) {
     console.log(e);
-    // Drizzle wraps Postgres errors, so the actual code is usually in e.cause
+    // Prisma wraps Postgres errors, so the actual code is usually in e.cause
     const dbError = e.cause || e;
     // todo
     if (dbError.code === "23505" || e.message?.includes("23505") || dbError.message?.includes("duplicate key value violates unique constraint")) { 

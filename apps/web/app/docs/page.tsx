@@ -7,17 +7,17 @@ import { ArrowLeft, Server, Monitor, History, Terminal, MousePointer2 } from "lu
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-300 font-nunito-variable selection:bg-green-500/30 selection:text-green-100">
+    <div className="min-h-screen bg-neutral-950 text-neutral-300 font-nunito-variable selection:bg-blue-500/30 selection:text-blue-100">
       
       {/* Background Decor */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-40">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-green-500/10 rounded-full blur-[120px]" />
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]" />
         <div className="absolute inset-0 w-full h-full bg-[linear-gradient(to_right,#4f4f4f1a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f1a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 lg:py-32">
-        <Link href="/" className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 font-medium mb-12 transition-colors group">
+        <Link href="/" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium mb-12 transition-colors group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Back to Home
         </Link>
@@ -46,8 +46,8 @@ export default function DocsPage() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-12"
           >
             <div className="lg:col-span-5">
-              <div className="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center mb-6 border border-green-500/20 shadow-[0_0_30px_-5px_var(--color-green-500)]">
-                <Server className="w-6 h-6 text-green-400" />
+              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 border border-blue-500/20 shadow-[0_0_30px_-5px_var(--color-blue-500)]">
+                <Server className="w-6 h-6 text-blue-400" />
               </div>
               <h2 className="text-3xl font-bold text-white mb-4 font-cabinet-grotesk">Low-Latency WebSocket Sync</h2>
               <p className="text-neutral-400 leading-relaxed mb-6">
@@ -55,33 +55,33 @@ export default function DocsPage() {
               </p>
               <ul className="space-y-3 text-neutral-300 font-medium list-none p-0">
                 <li className="flex items-start gap-3">
-                  <span className="text-green-500 mt-1">✦</span>
+                  <span className="text-blue-500 mt-1">✦</span>
                   Active room connections are managed in an in-memory `Map` for fast O(1) lookups.
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-green-500 mt-1">✦</span>
+                  <span className="text-blue-500 mt-1">✦</span>
                   The server filters out the sender ID before broadcasting so vectors are only sent to other collaborators in the room.
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-green-500 mt-1">✦</span>
+                  <span className="text-blue-500 mt-1">✦</span>
                   Data payloads are kept intentionally small, transmitting only essential coordinate updates to minimize bandwidth.
                 </li>
               </ul>
             </div>
             
             <div className="lg:col-span-7 bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl relative group flex flex-col min-w-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="flex items-center px-4 py-3 bg-neutral-950 border-b border-neutral-800">
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">ws-server/src/index.ts</div>
               </div>
               <div className="p-6 overflow-x-auto w-full text-sm font-mono leading-relaxed text-neutral-300 scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
                 <pre className="min-w-0"><code>
-  <span className="text-pink-400">case</span> <span className="text-green-300">{"cursor"}</span>: {"{"}<br/>
+  <span className="text-pink-400">case</span> <span className="text-blue-300">{"cursor"}</span>: {"{"}<br/>
   &nbsp;&nbsp;<span className="text-blue-400">const</span> socks = activeRooms.<span className="text-yellow-200">get</span>(msg.roomId);<br/>
   <br/>
   &nbsp;&nbsp;<span className="text-neutral-500">{"// Broadcast cursor only to peers"}</span><br/>
@@ -89,7 +89,7 @@ export default function DocsPage() {
   &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">if</span> (m.socket !== socket) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;m.socket.<span className="text-yellow-200">send</span>(<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-blue-300">JSON</span>.<span className="text-yellow-200">stringify</span>({"{"}<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type: <span className="text-green-300">{"cursor"}</span>,<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type: <span className="text-blue-300">{"cursor"}</span>,<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...msg.data<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{"}"})<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);<br/>
@@ -114,13 +114,13 @@ export default function DocsPage() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">apps/web/components/canvas/Canvas.tsx</div>
               </div>
               <div className="p-6 overflow-x-auto w-full text-sm font-mono leading-relaxed text-neutral-300 scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
                 <pre className="min-w-0"><code>
-  <span className="text-blue-400">let</span> frameId: <span className="text-green-300">number</span>;<br/>
+  <span className="text-blue-400">let</span> frameId: <span className="text-blue-300">number</span>;<br/>
   <br/>
   <span className="text-blue-400">const</span> render = () <span className="text-pink-400">=&gt;</span> {"{"}<br/>
   &nbsp;&nbsp;<span className="text-yellow-200">renderDraws</span>(ctx, canvas, diagrams, ...);<br/>
@@ -206,21 +206,21 @@ export default function DocsPage() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">apps/web/types/index.ts</div>
               </div>
               <div className="p-6 overflow-x-auto w-full text-sm font-mono leading-relaxed text-neutral-300 scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
                 <pre className="min-w-0"><code>
   <span className="text-pink-400">export type</span> <span className="text-yellow-200">Action</span> = {"{"}<br/>
-  &nbsp;&nbsp;type: <span className="text-green-300">{"'create' | 'erase' | 'edit'"}</span>;<br/>
+  &nbsp;&nbsp;type: <span className="text-blue-300">{"'create' | 'erase' | 'edit'"}</span>;<br/>
   &nbsp;&nbsp;originalDraw: <span className="text-yellow-200">Draw</span> | <span className="text-blue-300">null</span>;<br/>
   &nbsp;&nbsp;modifiedDraw: <span className="text-yellow-200">Draw</span> | <span className="text-blue-300">null</span>;<br/>
   {"}"};<br/>
   <br/>
   <span className="text-neutral-500">{"// Recording purely the delta state"}</span><br/>
   <span className="text-blue-400">const</span> action: <span className="text-yellow-200">Action</span> = {"{"}<br/>
-  &nbsp;&nbsp;type: <span className="text-green-300">{"'edit'"}</span>,<br/>
+  &nbsp;&nbsp;type: <span className="text-blue-300">{"'edit'"}</span>,<br/>
   &nbsp;&nbsp;originalDraw: <span className="text-yellow-200">clone</span>(originalState.current),<br/>
   &nbsp;&nbsp;modifiedDraw: <span className="text-yellow-200">clone</span>(selectedDraw.current),<br/>
   {"}"};<br/>
@@ -241,7 +241,7 @@ export default function DocsPage() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">apps/web/lib/canvas/selectFunctions.ts</div>
               </div>
@@ -252,11 +252,11 @@ export default function DocsPage() {
   &nbsp;&nbsp;<span className="text-pink-400">for</span> (<span className="text-blue-400">let</span> i = diagrams.length - <span className="text-orange-400">1</span>; i &gt;= <span className="text-orange-400">0</span>; i--) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-blue-400">const</span> shape = diagrams[i];<br/>
   <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">if</span> (shape.type === <span className="text-green-300">{"'rectangle'"}</span>) {"{"}<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">if</span> (shape.type === <span className="text-blue-300">{"'rectangle'"}</span>) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">if</span> (<span className="text-yellow-200">isPointInRect</span>(x, y, shape.box)) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">return</span> shape;<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{"}"}<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;{"}"} <span className="text-pink-400">else if</span> (shape.type === <span className="text-green-300">{"'line'"}</span>) {"{"}<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;{"}"} <span className="text-pink-400">else if</span> (shape.type === <span className="text-blue-300">{"'line'"}</span>) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">if</span> (<span className="text-yellow-200">isPointNearLine</span>(x, y, shape.points)) {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-pink-400">return</span> shape;<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{"}"}<br/>
@@ -342,13 +342,13 @@ export default function DocsPage() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">apps/web/lib/canvas/updateFunctions.ts</div>
               </div>
               <div className="p-6 overflow-x-auto w-full text-sm font-mono leading-relaxed text-neutral-300 scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
                 <pre className="min-w-0"><code>
-  <span className="text-blue-400">case</span> <span className="text-green-300">{"'bottomRight'"}</span>: {"{"}<br/>
+  <span className="text-blue-400">case</span> <span className="text-blue-300">{"'bottomRight'"}</span>: {"{"}<br/>
   &nbsp;&nbsp;selectedDraw.points!.forEach((point, index) <span className="text-pink-400">=&gt;</span> {"{"}<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-blue-400">const</span> orig = initialPoints[index]!;<br/>
   <br/>
@@ -384,7 +384,7 @@ export default function DocsPage() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-blue-500/50" />
                 </div>
                 <div className="ml-4 text-xs text-neutral-500 font-mono">apps/web/lib/canvas/resizeMath.ts</div>
               </div>
@@ -396,7 +396,7 @@ export default function DocsPage() {
                         <span className="text-blue-400">const</span> scaleY = newHeight / originalHeight;<br/>
                         <br/>
                         <span className="text-neutral-500">{"// Text intercept logic"}</span><br/>
-                        <span className="text-pink-400">if</span> (shape.type === <span className="text-green-300">{"'text'"}</span>) {"{"}<br/>
+                        <span className="text-pink-400">if</span> (shape.type === <span className="text-blue-300">{"'text'"}</span>) {"{"}<br/>
                         &nbsp;&nbsp;<span className="text-neutral-500">{"// Prevent text from flipping backwards"}</span><br/>
                         &nbsp;&nbsp;shape.fontSize = <span className="text-blue-300">Math</span>.<span className="text-yellow-200">abs</span>(originalFontSize * scaleX);<br/>
                         <br/>

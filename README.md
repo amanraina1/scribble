@@ -32,7 +32,7 @@ graph TD
     end
 
     subgraph Persistence [Persistence Layer]
-        DB[("PostgreSQL Database <br/>(Drizzle)")]:::storage
+        DB[("PostgreSQL Database <br/>(Prisma)")]:::storage
     end
 
     %% Apply subgraph styles

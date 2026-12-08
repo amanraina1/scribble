@@ -50,7 +50,7 @@ const CreateRoomView = () => {
             </SubmitButton>
             {state.message ? (
               state.message.includes("success") ? (
-                <p className="text-center text-sm text-green-500">
+                <p className="text-center text-sm text-blue-500">
                   {state.message}
                 </p>
               ) : (
