@@ -84,6 +84,7 @@ const MainPage = ({
       ref={homeRef}
       className="flex overflow-clip relative w-screen h-screen p-2 gap-2 font-cabinet-grotesk tracking-wide bg-[#101010]"
     >
+      {/* for brtter UI and aesthtics */}
       <BackgroundHalo />
       <div className="h-full w-1/4 flex flex-col space-y-2 border p-2 rounded-xl backdrop-blur-md bg-black/10">
         <UserCard />
