@@ -9,7 +9,8 @@
   "scripts": {
     "db:generate": "bunx --bun prisma generate",
     "db:migrate": "bunx --bun prisma migrate dev",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "build": "tsc"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

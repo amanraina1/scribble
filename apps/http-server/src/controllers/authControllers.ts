@@ -95,7 +95,6 @@ export async function signinController(req: Request, res: Response) {
     res.cookie("jwt", token, { httpOnly: true, maxAge: 30 * 24 * 60 * 60 * 1000 });
     return res.json({ message: "User Signed In", user: user, token });
   } catch (e) {
-    console.log(e.message);
     res.status(500).json({
       message: "Unable to sign you in at the moment. Please try again later.",
     });
